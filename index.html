@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bruncherie - Café & Brunch en Bariloche | Desayunos y Meriendas Gourmet</title>
+  <meta name="description" content="Bruncherie en Bariloche - El mejor café, brunch y meriendas gourmet. Ambiente acogedor, productos frescos y la vista más hermosa de la ciudad. ¡Reserva tu mesa!">
+  <meta name="keywords" content="brunch bariloche, café bariloche, desayuno gourmet, merienda bariloche, restaurante bariloche, cafetería">
+  <meta name="author" content="Bruncherie">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bruncherie.com/">
+  <meta property="og:title" content="Bruncherie - Café & Brunch en Bariloche">
+  <meta property="og:description" content="El mejor café, brunch y meriendas gourmet en Bariloche. Ambiente acogedor con vista hermosa.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555396273-367ea4eb4db5">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://bruncherie.com/">
+  <meta property="twitter:title" content="Bruncherie - Café & Brunch en Bariloche">
+  <meta property="twitter:description" content="El mejor café, brunch y meriendas gourmet en Bariloche. Ambiente acogedor con vista hermosa.">
+  <meta property="twitter:image" content="https://images.unsplash.com/photo-1555396273-367ea4eb4db5">
+  
+  <!-- Local Business Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Bruncherie",
+    "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5",
+    "description": "Café y brunch gourmet en Bariloche con ambiente acogedor y vista hermosa",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Bustillo 123",
+      "addressLocality": "San Carlos de Bariloche",
+      "addressRegion": "Río Negro",
+      "addressCountry": "AR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -41.1335,
+      "longitude": -71.3099
+    },
+    "telephone": "+542944437890",
+    "servesCuisine": "Café, Brunch, Desayuno",
+    "priceRange": "$$",
+    "openingHours": [
+      "Mo-Su 08:00-18:00"
+    ]
+  }
+  </script>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .hero-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #92400e 100%);
+    }
+    
+    .glass-effect {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .menu-card {
+      transition: all 0.3s ease;
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    }
+    
+    .menu-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .parallax {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .contact-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .icon-container {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+    }
+    
+    .map-container {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    @media (max-width: 768px) {
+      .parallax {
+        background-attachment: scroll;
+      }
+    }
+    
+    .smooth-scroll {
+      scroll-behavior: smooth;
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="smooth-scroll">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass-effect">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center">
+          <h1 class="text-2xl font-bold text-white">Bruncherie</h1>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#inicio" class="text-white hover:text-amber-200 transition-colors duration-300">Inicio</a>
+          <a href="#menu" class="text-white hover:text-amber-200 transition-colors duration-300">Menú</a>
+          <a href="#galeria" class="text-white hover:text-amber-200 transition-colors duration-300">Galería</a>
+          <a href="#contact" class="text-white hover:text-amber-200 transition-colors duration-300">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="hero-gradient min-h-screen flex items-center justify-center text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-black opacity-20"></div>
+    <div class="text-center z-10 max-w-4xl mx-auto px-4 fade-in">
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        Bienvenidos a <span class="text-amber-200">Bruncherie</span>
+      </h1>
+      <p class="text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto">
+        El lugar perfecto para disfrutar el mejor café, brunch y meriendas gourmet en Bariloche
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#menu" class="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 rounded-full font-semibold text-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+          Ver Menú
+        </a>
+        <a href="#contact" class="bg-white text-amber-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-50 transform hover:scale-105 transition-all duration-300 shadow-lg">
+          Contactanos
+        </a>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <i class="fas fa-chevron-down text-white text-2xl"></i>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-20 bg-gradient-to-br from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Nuestra Historia</h2>
+        <div class="w-24 h-1 bg-amber-600 mx-auto mb-8"></div>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          En Bruncherie, creemos que cada momento del día merece ser especial. Desde nuestros desayunos artesanales hasta nuestras meriendas gourmet, cada plato está preparado con amor y los ingredientes más frescos de la región patagónica.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-coffee text-amber-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">Café Premium</h3>
+          <p class="text-gray-600">Granos seleccionados y tostados artesanalmente para una experiencia única en cada taza.</p>
+        </div>
+        
+        <div class="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-leaf text-amber-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">Ingredientes Frescos</h3>
+          <p class="text-gray-600">Productos locales y orgánicos que garantizan la máxima calidad y sabor en cada preparación.</p>
+        </div>
+        
+        <div class="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-heart text-amber-600 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">Ambiente Acogedor</h3>
+          <p class="text-gray-600">Un espacio cálido y confortable con vista al lago, perfecto para compartir momentos especiales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Nuestro Menú</h2>
+        <div class="w-24 h-1 bg-amber-600 mx-auto mb-8"></div>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+          Descubre nuestra selección de platos artesanales, preparados con ingredientes frescos y mucho amor
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Breakfast -->
+        <div class="menu-card rounded-2xl overflow-hidden shadow-lg">
+          <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=400&h=250&fit=crop&crop=center" alt="Desayunos" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-gray-800 mb-3">Desayunos</h3>
+            <ul class="text-gray-600 space-y-2 mb-4">
+              <li>• Tostadas artesanales con palta</li>
+              <li>• Pancakes con frutas de estación</li>
+              <li>• Bowl de granola casera</li>
+              <li>• Huevos benedictinos</li>
+            </ul>
+            <p class="text-amber-600 font-semibold text-lg">Desde $2.500</p>
+          </div>
+        </div>
+
+        <!-- Brunch -->
+        <div class="menu-card rounded-2xl overflow-hidden shadow-lg">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=250&fit=crop&crop=center" alt="Brunch" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-gray-800 mb-3">Brunch</h3>
+            <ul class="text-gray-600 space-y-2 mb-4">
+              <li>• Salmón ahumado con cream cheese</li>
+              <li>• Croissants rellenos gourmet</li>
+              <li>• Ensaladas frescas</li>
+              <li>• Quiches artesanales</li>
+            </ul>
+            <p class="text-amber-600 font-semibold text-lg">Desde $3.800</p>
+          </div>
+        </div>
+
+        <!-- Coffee -->
+        <div class="menu-card rounded-2xl overflow-hidden shadow-lg">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=250&fit=crop&crop=center" alt="Cafés" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-gray-800 mb-3">Cafés</h3>
+            <ul class="text-gray-600 space-y-2 mb-4">
+              <li>• Espresso artesanal</li>
+              <li>• Cappuccino con arte latte</li>
+              <li>• Cold brew refrescante</li>
+              <li>• Café de especialidad</li>
+            </ul>
+            <p class="text-amber-600 font-semibold text-lg">Desde $1.200</p>
+          </div>
+        </div>
+
+        <!-- Pastries -->
+        <div class="menu-card rounded-2xl overflow-hidden shadow-lg">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=250&fit=crop&crop=center" alt="Pastelería" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-gray-800 mb-3">Pastelería</h3>
+            <ul class="text-gray-600 space-y-2 mb-4">
+              <li>• Croissants mantecosos</li>
+              <li>• Muffins de frutos rojos</li>
+              <li>• Cheesecake casero</li>
+              <li>• Cookies artesanales</li>
+            </ul>
+            <p class="text-amber-600 font-semibold text-lg">Desde $900</p>
+          </div>
+        </div>
+
+        <!-- Beverages -->
+        <div class="menu-card rounded-2xl overflow-hidden shadow-lg">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&h=250&fit=crop&crop=center" alt="Bebidas" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-gray-800 mb-3">Bebidas</h3>
+            <ul class="text-gray-600 space-y-2 mb-4">
+              <li>• Jugos naturales exprimidos</li>
+              <li>• Smoothies energéticos</li>
+              <li>• Té de hierbas premium</li>
+              <li>• Chocolate caliente artesanal</li>
+            </ul>
+            <p class="text-amber-600 font-semibold text-lg">Desde $800</p>
+          </div>
+        </div>
+
+        <!-- Sandwiches -->
+        <div class="menu-card rounded-2xl overflow-hidden shadow-lg">
+          <img src="https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=400&h=250&fit=crop&crop=center" alt="Sandwiches" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-gray-800 mb-3">Sandwiches</h3>
+            <ul class="text-gray-600 space-y-2 mb-4">
+              <li>• Club sandwich premium</li>
+              <li>• Paninis gourmet</li>
+              <li>• Wraps saludables</li>
+              <li>• Tostados especiales</li>
+            </ul>
+            <p class="text-amber-600 font-semibold text-lg">Desde $2.200</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="galeria" class="py-20 bg-gradient-to-br from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Galería</h2>
+        <div class="w-24 h-1 bg-amber-600 mx-auto mb-8"></div>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+          Un vistazo a nuestro ambiente acogedor y nuestras deliciosas creaciones
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=400&fit=crop&crop=center" alt="Interior del café" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <p class="text-white text-lg font-semibold">Interior Acogedor</p>
+          </div>
+        </div>
+        
+        <div class="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+          <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&h=400&fit=crop&crop=center" alt="Café artesanal" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <p class="text-white text-lg font-semibold">Café Premium</p>
+          </div>
+        </div>
+        
+        <div class="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=400&fit=crop&crop=center" alt="Brunch gourmet" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <p class="text-white text-lg font-semibold">Brunch Gourmet</p>
+          </div>
+        </div>
+        
+        <div class="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=400&fit=crop&crop=center" alt="Ambiente relajado" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <p class="text-white text-lg font-semibold">Momento Perfecto</p>
+          </div>
+        </div>
+        
+        <div class="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=400&h=400&fit=crop&crop=center" alt="Vista panorámica" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <p class="text-white text-lg font-semibold">Vista al Lago</p>
+          </div>
+        </div>
+        
+        <div class="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=400&fit=crop&crop=center" alt="Terrace view" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <p class="text-white text-lg font-semibold">Terraza</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Contacto</h2>
+        <div class="w-24 h-1 bg-amber-600 mx-auto mb-8"></div>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+          Estamos aquí para hacer tu experiencia inolvidable. ¡Contáctanos!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Contact Info -->
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="contact-item">
+              <div class="icon-container">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-gray-800 mb-1">Dirección</h4>
+                <p class="text-gray-600">Av. Bustillo 123<br>Bariloche, Río Negro</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="icon-container">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-gray-800 mb-1">Horarios</h4>
+                <p class="text-gray-600">Lun - Dom<br>8:00 - 18:00</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="contact-item">
+              <div class="icon-container">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-gray-800 mb-1">Teléfono</h4>
+                <p><a href="tel:+542944437890" class="text-amber-600 hover:text-amber-700 transition-colors duration-300">+54 294 443-7890</a></p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="icon-container">
+                <i class="fab fa-whatsapp"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-gray-800 mb-1">WhatsApp</h4>
+                <p><a href="https://wa.me/5492944437890?text=Hola%20Bruncherie!%20Me%20gustaría%20hacer%20una%20consulta" target="_blank" class="text-green-600 hover:text-green-700 transition-colors duration-300">+54 9 294 443-7890</a></p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="icon-container">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div>
+              <h4 class="text-lg font-semibold text-gray-800 mb-1">Email</h4>
+              <p><a href="mailto:info@bruncherie.com" class="text-amber-600 hover:text-amber-700 transition-colors duration-300">info@bruncherie.com</a></p>
+            </div>
+          </div>
+          
+          <div class="map-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3002.123456789!2d-71.3099!3d-41.1335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x961a7b1520c8b5e9%3A0x8c2c5d8e1f2e3d4c!2sBariloche%2C%20R%C3%ADo%20Negro%2C%20Argentina!5e0!3m2!1ses!2sar!4v1699000000000!5m2!1ses!2sar" 
+              width="100%" 
+              height="300" 
+              style="border:0; border-radius: 15px;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="bg-gray-50 p-8 rounded-2xl shadow-lg">
+          <h3 class="text-2xl font-bold text-gray-800 mb-6">Envíanos un Mensaje</h3>
+          
+          <form class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300">
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300">
+              </div>
+            </div>
+            
+            <div>
+              <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
+              <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300">
+            </div>
+            
+            <div>
+              <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+              <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300 resize-none"></textarea>
+            </div>
+            
+            <button type="submit" class="w-full bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold py-4 px-8 rounded-lg hover:from-amber-700 hover:to-orange-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              Enviar Mensaje
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-2xl font-bold mb-4">Bruncherie</h3>
+          <p class="text-gray-300 mb-4">
+            Tu lugar favorito para disfrutar el mejor café, brunch y meriendas gourmet en Bariloche.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-300 hover:text-amber-400 transition-colors duration-300">
+              <i class="fab fa-facebook-f text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-300 hover:text-amber-400 transition-colors duration-300">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-300 hover:text-amber-400 transition-colors duration-300">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Enlaces Rápidos</h4>
+          <ul class="space-y-2">
+            <li><a href="#inicio" class="text-gray-300 hover:text-amber-400 transition-colors duration-300">Inicio</a></li>
+            <li><a href="#menu" class="text-gray-300 hover:text-amber-400 transition-colors duration-300">Menú</a></li>
+            <li><a href="#galeria" class="text-gray-300 hover:text-amber-400 transition-colors duration-300">Galería</a></li>
+            <li><a href="#contact" class="text-gray-300 hover:text-amber-400 transition-colors duration-300">Contacto</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Contacto</h4>
+          <div class="space-y-2 text-gray-300">
+            <p><i class="fas fa-map-marker-alt mr-2"></i> Av. Bustillo 123, Bariloche</p>
+            <p><i class="fas fa-phone mr-2"></i> +54 294 443-7890</p>
+            <p><i class="fas fa-envelope mr-2"></i> info@bruncherie.com</p>
+            <p><i class="fas fa-clock mr-2"></i> Lun - Dom: 8:00 - 18:00</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+        <p class="text-gray-300">
+          &copy; 2024 Bruncherie. Todos los derechos reservados. 
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Add scroll effect to navigation
+    window.addEventListener('scroll', function() {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 100) {
+        nav.classList.add('backdrop-blur-lg');
+        nav.classList.add('bg-black', 'bg-opacity-70');
+      } else {
+        nav.classList.remove('backdrop-blur-lg');
+        nav.classList.remove('bg-black', 'bg-opacity-70');
+      }
+    });
+
+    // WhatsApp floating button
+    function createWhatsAppButton() {
+      const whatsappBtn = document.createElement('a');
+      whatsappBtn.href = 'https://wa.me/5492944437890?text=Hola%20Bruncherie!%20Me%20gustaría%20hacer%20una%20consulta';
+      whatsappBtn.target = '_blank';
+      whatsappBtn.className = 'fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300 z-50';
+      whatsappBtn.innerHTML = '<i class="fab fa-whatsapp text-2xl"></i>';
+      whatsappBtn.title = 'Contactar por WhatsApp';
+      
+      document.body.appendChild(whatsappBtn);
+    }
+    
+    createWhatsAppButton();
+
+    // Add animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+        }
+      });
+    }, observerOptions);
+
+    // Observe all sections
+    document.querySelectorAll('section').forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
